@@ -24,16 +24,19 @@
         input[type="text"] { padding: 8px; font-size: 14px; border: 2px solid #bdc3c7; border-radius: 6px; text-align: center; outline: none; }
         .input-small { width: 65px; }
         .input-medium { width: 95px; }
+        .input-result { width: 155px; }
         .input-large { width: 220px; }
         input.correct { border-color: #2ecc71 !important; background: #e8f8f5 !important; color: #27ae60 !important; }
         input.incorrect { border-color: #e74c3c !important; background: #fadbd8 !important; color: #c0392b !important; }
         .tabuada-section { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 10px; margin-bottom: 15px; }
         .tabuada-title { font-size: 16px; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3498db; padding-bottom: 4px; }
         .tabuada-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .tabuada-item { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 6px; border-radius: 6px; border: 1px solid #e2e8f0; }
+        .tabuada-item { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0; }
+        .tabuada-label { font-size: 16px; font-weight: bold; color: #2c3e50; min-width: 72px; text-align: right; }
         .number-box { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #27ae60; background: #e8f8f5; border: 2px solid #2ecc71; border-radius: 6px; animation: popIn 0.3s ease-out; }
         .number-box-small { width: 65px; height: 35px; }
         .number-box-medium { width: 95px; height: 35px; }
+        .number-box-result { width: 155px; height: 36px; }
         @keyframes popIn {
             0% { transform: scale(0.8); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
@@ -460,7 +463,7 @@
         timeContainer.appendChild(row);
     });
 
-    // Inicialização Estudo Tabuada (Começa a partir do 2)
+    // Inicialização Estudo Tabuada (Apenas o campo do resultado)
     function renderTabuada() {
         const tabContainer = document.getElementById('tabuada-container');
         tabContainer.innerHTML = '';
@@ -476,22 +479,17 @@
                 const item = document.createElement('div');
                 item.className = 'tabuada-item';
 
-                const i1 = document.createElement('input');
-                i1.type = 'text';
-                i1.className = 'input-small';
-                i1.oninput = function() { validateAndTransform(this, numToText[i], i, 'number-box-small'); };
-
-                const i2 = document.createElement('input');
-                i2.type = 'text';
-                i2.className = 'input-small';
-                i2.oninput = function() { validateAndTransform(this, numToText[j], j, 'number-box-small'); };
+                const label = document.createElement('span');
+                label.className = 'tabuada-label';
+                label.textContent = `${i} x ${j} =`;
 
                 const i3 = document.createElement('input');
                 i3.type = 'text';
-                i3.className = 'input-medium';
-                i3.oninput = function() { validateAndTransform(this, numberToEnglishWords(res), res, 'number-box-medium'); };
+                i3.className = 'input-result';
+                i3.placeholder = 'Resultado...';
+                i3.oninput = function() { validateAndTransform(this, numberToEnglishWords(res), res, 'number-box-result'); };
 
-                item.append(i1, document.createTextNode('x'), i2, document.createTextNode('='), i3);
+                item.append(label, i3);
                 grid.appendChild(item);
             }
             sec.appendChild(grid);
@@ -503,3 +501,4 @@
 
 </body>
 </html>
+
